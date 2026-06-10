@@ -134,17 +134,6 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right — dimensional caption sitting over the video */}
-          <div className="lg:col-span-4 hidden lg:flex justify-end items-end">
-            <div
-              className="bg-[#FAF6EE]/90 backdrop-blur-[2px] border border-[#1A1B1E]/15 px-4 py-2.5 rounded shadow-paper"
-              style={{ transform: 'rotate(-1.2deg)' }}
-            >
-              <span className="text-spec-s text-[#6B6C70]">
-                REF: <span className="text-[#1A1B1E]">PEREGRINE · HERO · 10s LOOP</span>
-              </span>
-            </div>
-          </div>
         </div>
       </div>
 
