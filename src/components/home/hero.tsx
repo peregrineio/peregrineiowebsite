@@ -1,290 +1,162 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { BarChart3, Lock, Globe } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { trackCTAClicked } from '@/lib/analytics';
-
-interface Particle {
-  id: number;
-  left: number;
-  top: number;
-  opacity: number;
-  glowOpacity: number;
-  duration: number;
-  delay: number;
-}
 
 export function Hero() {
-  const [mounted, setMounted] = useState(false);
-  const [particles, setParticles] = useState<Particle[]>([]);
-
-  useEffect(() => {
-    // Generate particles only on client side
-    const generatedParticles = [...Array(15)].map((_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      top: Math.random() * 100,
-      opacity: Math.random() * 0.4 + 0.1,
-      glowOpacity: Math.random() * 0.6 + 0.2,
-      duration: Math.random() * 4 + 6,
-      delay: Math.random() * 2,
-    }));
-    setParticles(generatedParticles);
-    setMounted(true);
-  }, []);
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Animated Mesh Gradient Background */}
-      <div className="absolute inset-0 pointer-events-none">
+    <section
+      className="relative overflow-hidden bg-[#FAF6EE] min-h-[680px] md:min-h-[760px] pt-16 md:pt-20 lg:pt-24 pb-24 md:pb-32"
+      aria-labelledby="hero-headline"
+    >
+      {/* Background video — Field Light duotone */}
+      <div className="absolute inset-0 z-0 motion-reduce:hidden" aria-hidden="true">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ filter: 'grayscale(85%) contrast(108%) brightness(0.92) saturate(110%)' }}
+        >
+          <source src="/herovid.mp4" type="video/mp4" />
+        </video>
+
+        {/* Amber duotone wash */}
         <div
-          className="absolute inset-0 opacity-40"
+          className="absolute inset-0 mix-blend-multiply"
           style={{
-            background: `
-              radial-gradient(circle at 20% 50%, rgba(245, 158, 11, 0.2) 0%, transparent 50%),
-              radial-gradient(circle at 80% 80%, rgba(76, 29, 149, 0.2) 0%, transparent 50%),
-              radial-gradient(circle at 40% 0%, rgba(185, 28, 80, 0.15) 0%, transparent 50%)
-            `,
-            animation: 'gradientShift 15s ease-in-out infinite',
+            background:
+              'linear-gradient(135deg, rgba(245,158,11,0.28) 0%, rgba(194,65,12,0.22) 60%, rgba(26,27,30,0.20) 100%)',
+          }}
+        />
+
+        {/* Cream readability wash — keeps Field Light feel */}
+        <div className="absolute inset-0 bg-[#FAF6EE]/55" />
+
+        {/* Left readability gradient — protects headline contrast */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(250,246,238,0.94) 0%, rgba(250,246,238,0.70) 38%, rgba(250,246,238,0.28) 70%, rgba(250,246,238,0.10) 100%)',
+          }}
+        />
+
+        {/* Bottom fade — protects trust-line readability */}
+        <div
+          className="absolute bottom-0 left-0 right-0 h-40"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(250,246,238,0) 0%, rgba(250,246,238,0.85) 60%, #FAF6EE 100%)',
+          }}
+        />
+
+        {/* Top fade — softens against the header */}
+        <div
+          className="absolute top-0 left-0 right-0 h-32"
+          style={{
+            background:
+              'linear-gradient(0deg, rgba(250,246,238,0) 0%, rgba(250,246,238,0.85) 60%, #FAF6EE 100%)',
           }}
         />
       </div>
 
-      {/* Dot Grid Background */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-20"
-        style={{
-          backgroundImage: 'radial-gradient(circle, rgba(245, 158, 11, 0.15) 1px, transparent 1px)',
-          backgroundSize: '50px 50px',
-        }}
-      />
-
-      {/* Floating Particles - Client side only */}
-      {mounted && (
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          {particles.map((particle) => (
-            <div
-              key={particle.id}
-              className="absolute w-1 h-1 rounded-full"
-              style={{
-                left: `${particle.left}%`,
-                top: `${particle.top}%`,
-                background: `rgba(245, 158, 11, ${particle.opacity})`,
-                boxShadow: `0 0 ${particle.glowOpacity * 15 + 8}px rgba(245, 158, 11, ${particle.glowOpacity})`,
-                animation: `float ${particle.duration}s ease-in-out infinite`,
-                animationDelay: `${particle.delay}s`,
-              }}
-            />
-          ))}
+      <div className="container relative z-10">
+        {/* Eyebrow */}
+        <div className="flex items-center gap-3 mb-10 md:mb-14">
+          <span className="text-eyebrow text-[#C2410C]">§ 01 — AURORA · HOUSTON</span>
+          <span aria-hidden="true" className="flex-1 h-px bg-[#1A1B1E]/15" />
+          <span className="text-eyebrow text-[#6B6C70]">EST. 2024</span>
         </div>
-      )}
 
-      {/* Content Container */}
-      <div className="container relative z-10 py-20 md:py-0">
-        <div className="max-w-4xl mx-auto text-center space-y-8">
-          {/* Headline with Animated Gradient */}
-          <div className="space-y-2 animate-in fade-in duration-1000">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight text-foreground">
-              Complete Business Platform.
-            </h1>
-            <h2
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight text-transparent bg-clip-text"
-              style={{
-                backgroundImage: 'linear-gradient(135deg, #F59E0B, #D97706, #4C1D95, #F59E0B)',
-                backgroundSize: '300% 300%',
-                animation: 'gradientAnimation 8s ease infinite',
-              }}
-            >
-              Monthly Subscription.
-            </h2>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight text-foreground">
-              You Own Everything.
-            </h2>
-          </div>
-
-          {/* Subheadline */}
-          <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-3xl mx-auto animate-in fade-in duration-1000 delay-200">
-            CRM + Customer Portal + Website. Built for your business in 4-12 weeks, not 6 months.
-          </p>
-
-          {/* Feature Cards */}
-          <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto animate-in fade-in duration-1000 delay-300">
-            {[
-              { title: 'CRM Dashboard', icon: <BarChart3 className="w-10 h-10 text-[#F59E0B]" strokeWidth={2} /> },
-              { title: 'Customer Portal', icon: <Lock className="w-10 h-10 text-[#F59E0B]" strokeWidth={2} /> },
-              { title: 'Marketing Website', icon: <Globe className="w-10 h-10 text-[#F59E0B]" strokeWidth={2} /> },
-            ].map((card, idx) => (
-              <div
-                key={card.title}
-                className="group relative p-4 rounded-lg border border-[#F59E0B]/20 bg-background/40 backdrop-blur-sm hover:border-[#F59E0B]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#F59E0B]/20"
-                style={{
-                  animation: `slideUp 0.8s ease-out ${0.4 + idx * 0.15}s both`,
-                }}
-              >
-                <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-[#F59E0B]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="relative z-10 space-y-2">
-                  <div className="flex justify-center">{card.icon}</div>
-                  <p className="text-sm font-semibold text-foreground">{card.title}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* CTA Button with Glow */}
-          <div className="pt-8 animate-in fade-in duration-1000 delay-400">
-            <div className="relative inline-block group">
-              {/* Glow Background */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-[#F59E0B] to-[#D97706] rounded-lg opacity-0 group-hover:opacity-100 blur transition duration-500 group-hover:blur-md" />
-
-              {/* Button */}
-              <Button
-                asChild
-                size="lg"
-                className="relative bg-gradient-to-r from-[#F59E0B] to-[#D97706] hover:from-[#A01D47] hover:to-[#C72460] text-white px-10 py-7 text-lg font-semibold shadow-2xl hover:shadow-[0_0_40px_rgba(245,158,11,0.6)] transition-all duration-300 group-hover:scale-105 border-0"
-              >
-                <Link
-                  href="/start"
-                  onClick={() => trackCTAClicked('Start Your Project', 'hero', '/start')}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          {/* Left — text (8 cols, wider now that the video carries the visual right) */}
+          <div className="lg:col-span-8">
+            <h1 id="hero-headline" className="text-display-xl text-[#1A1B1E]">
+              Software that&nbsp;
+              <span className="relative inline-block">
+                pays
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 200 14"
+                  className="absolute left-0 -bottom-2 w-full h-3 text-[#F59E0B]"
+                  preserveAspectRatio="none"
                 >
-                  <span className="inline-block" style={{ animation: 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite' }}>
-                    ✨
-                  </span>
-                  {' '}Start Your Project
-                </Link>
-              </Button>
-            </div>
-          </div>
+                  <path
+                    d="M2,10 C40,4 80,12 110,7 C140,2 170,10 198,5"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                </svg>
+              </span>
+              &nbsp;for itself.
+            </h1>
 
-          {/* Value Props */}
-          <div className="pt-8 animate-in fade-in duration-1000 delay-500">
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <span className="text-[#F59E0B] font-bold text-lg">✓</span>
-                <span className="text-muted-foreground">Setup from $2,000</span>
-              </div>
-              <div className="hidden sm:block w-px h-6 bg-border" />
-              <div className="flex items-center gap-2">
-                <span className="text-[#F59E0B] font-bold text-lg">✓</span>
-                <span className="text-muted-foreground">Monthly from $500</span>
-              </div>
-              <div className="hidden sm:block w-px h-6 bg-border" />
-              <div className="flex items-center gap-2">
-                <span className="text-[#F59E0B] font-bold text-lg">✓</span>
-                <span className="text-muted-foreground">You Own 100% of Code</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Social Proof */}
-          <div className="pt-4 animate-in fade-in duration-1000 delay-600">
-            <p className="text-sm md:text-base text-muted-foreground font-medium">
-              🚀 Trusted by growing businesses
+            <p className="text-body-xl text-[#1A1B1E]/80 mt-8 max-w-[620px]">
+              We build operations platforms, client portals, and marketing systems for service
+              businesses. No theme templates. No generic CRMs. Just software designed around how you
+              actually work.
             </p>
+
+            {/* CTAs */}
+            <div className="mt-10 flex flex-col sm:flex-row gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center h-14 px-7 rounded-full bg-[#F59E0B] hover:bg-[#D97706] active:bg-[#B45309] text-[#1A1B1E] font-semibold text-[15px] shadow-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2"
+              >
+                Start a project →
+              </Link>
+              <Link
+                href="/case-studies"
+                className="inline-flex items-center justify-center h-14 px-7 rounded-full bg-[#FAF6EE]/85 backdrop-blur-[2px] border border-[#1A1B1E]/25 text-[#1A1B1E] hover:bg-[#F4EFE0] font-semibold text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2"
+              >
+                See the work
+              </Link>
+            </div>
+
+            {/* Trust line — hairline above */}
+            <div className="mt-12 pt-6 border-t border-[#1A1B1E]/15 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <span className="text-spec text-[#1A1B1E]">
+                <span className="num-mono text-[#C2410C]">CUSTOM-SCOPED</span>
+                <span className="text-[#4A4B4F]"> · NO PACKAGES</span>
+              </span>
+              <span aria-hidden="true" className="text-[#1A1B1E]/20">·</span>
+              <span className="text-spec text-[#1A1B1E]">
+                <span className="num-mono text-[#C2410C]">CODE</span>
+                <span className="text-[#4A4B4F]"> YOU OWN</span>
+              </span>
+              <span aria-hidden="true" className="text-[#1A1B1E]/20">·</span>
+              <span className="text-spec text-[#1A1B1E]">
+                <span className="num-mono text-[#C2410C]">4–12 WK</span>
+                <span className="text-[#4A4B4F]"> TO LIVE</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Right — dimensional caption sitting over the video */}
+          <div className="lg:col-span-4 hidden lg:flex justify-end items-end">
+            <div
+              className="bg-[#FAF6EE]/90 backdrop-blur-[2px] border border-[#1A1B1E]/15 px-4 py-2.5 rounded shadow-paper"
+              style={{ transform: 'rotate(-1.2deg)' }}
+            >
+              <span className="text-spec-s text-[#6B6C70]">
+                REF: <span className="text-[#1A1B1E]">PEREGRINE · HERO · 10s LOOP</span>
+              </span>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* CSS Animations */}
-      <style jsx>{`
-        @keyframes gradientAnimation {
-          0% {
-            background-position: 0% 50%;
-          }
-          50% {
-            background-position: 100% 50%;
-          }
-          100% {
-            background-position: 0% 50%;
-          }
-        }
-
-        @keyframes gradientShift {
-          0% {
-            transform: translate(0, 0) scale(1);
-          }
-          50% {
-            transform: translate(30px, -30px) scale(1.1);
-          }
-          100% {
-            transform: translate(0, 0) scale(1);
-          }
-        }
-
-        @keyframes slideUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-20px);
-          }
-        }
-
-        @keyframes pulse {
-          0%, 100% {
-            opacity: 1;
-          }
-          50% {
-            opacity: 0.5;
-          }
-        }
-
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-in {
-          animation: fadeIn 1s ease-out forwards;
-          opacity: 0;
-        }
-
-        .delay-200 {
-          animation-delay: 200ms;
-        }
-
-        .delay-300 {
-          animation-delay: 300ms;
-        }
-
-        .delay-400 {
-          animation-delay: 400ms;
-        }
-
-        .delay-500 {
-          animation-delay: 500ms;
-        }
-
-        .delay-600 {
-          animation-delay: 600ms;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          * {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-          }
-        }
-      `}</style>
+      {/* Reduced-motion fallback — static cream wash, no video */}
+      <div
+        className="absolute inset-0 z-0 hidden motion-reduce:block"
+        aria-hidden="true"
+        style={{
+          background:
+            'radial-gradient(circle at 80% 30%, rgba(245,158,11,0.18) 0%, transparent 55%), #FAF6EE',
+        }}
+      />
     </section>
   );
 }

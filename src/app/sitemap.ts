@@ -1,56 +1,25 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from 'next';
+
+const baseUrl = 'https://peregrineio.com';
+
+const routes: MetadataRoute.Sitemap = [
+  { path: '', priority: 1.0, changeFrequency: 'weekly' as const },
+  { path: '/services', priority: 0.9, changeFrequency: 'monthly' as const },
+  { path: '/case-studies', priority: 0.9, changeFrequency: 'monthly' as const },
+  { path: '/about', priority: 0.6, changeFrequency: 'monthly' as const },
+  { path: '/contact', priority: 0.9, changeFrequency: 'monthly' as const },
+  { path: '/guarantee', priority: 0.7, changeFrequency: 'monthly' as const },
+  { path: '/resources', priority: 0.7, changeFrequency: 'weekly' as const },
+  { path: '/privacy', priority: 0.5, changeFrequency: 'yearly' as const },
+  { path: '/terms', priority: 0.5, changeFrequency: 'yearly' as const },
+  { path: '/accessibility', priority: 0.5, changeFrequency: 'yearly' as const },
+].map((r) => ({
+  url: `${baseUrl}${r.path}`,
+  lastModified: new Date(),
+  changeFrequency: r.changeFrequency,
+  priority: r.priority,
+}));
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://peregrineio.com'
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/platform`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/marketing`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/pricing`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/process`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/work`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/start`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-  ]
+  return routes;
 }

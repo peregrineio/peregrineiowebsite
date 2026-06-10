@@ -1,114 +1,73 @@
-'use client';
-
 import Link from 'next/link';
-import { ArrowRight, Mail, CheckCircle2 } from 'lucide-react';
-import { trackCTAClicked } from '@/lib/analytics';
 
 export function FinalCTA() {
   return (
-    <section className="relative py-32 md:py-44 overflow-hidden">
-      {/* Gold to Black Gradient Background */}
-      <div
-        className="absolute inset-0 -z-10"
-        style={{
-          background: 'linear-gradient(135deg, #F59E0B 0%, #1a1a1a 100%)',
-        }}
-      />
-
-      {/* Subtle accent elements */}
-      <div className="absolute top-0 right-0 -mr-40 -mt-40 w-80 h-80 rounded-full opacity-10 bg-white -z-10" />
-      <div className="absolute bottom-0 left-0 -ml-40 -mb-40 w-96 h-96 rounded-full opacity-10 bg-white -z-10" />
-
-      {/* Content */}
+    <section
+      className="relative bg-[#FAF6EE]"
+      aria-labelledby="final-cta-headline"
+    >
       <div className="container">
-        <div className="max-w-4xl mx-auto text-center space-y-10 animate-in fade-in duration-1000">
-          {/* Headline */}
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight">
-            Let&apos;s Build Your Platform
+        {/* Top rule */}
+        <div className="border-t border-[#1A1B1E]" />
+
+        <div className="py-20 md:py-28 text-center max-w-2xl mx-auto">
+          <p className="text-eyebrow text-[#C2410C] mb-8">§ 08 — START</p>
+
+          <h2
+            id="final-cta-headline"
+            className="text-display-l text-[#1A1B1E]"
+          >
+            Tell us what&rsquo;s broken.
+            <br />
+            We&rsquo;ll tell you what we&rsquo;d build.
           </h2>
 
-          {/* Subheadline */}
-          <p className="text-xl md:text-2xl text-white/80 leading-relaxed max-w-2xl mx-auto">
-            Stop choosing between limited tools and expensive agencies. Own your complete platform in 8-12 weeks.
+          <p className="mt-8 text-body-l text-[#4A4B4F]">
+            Send a short note about your operation. We respond within{' '}
+            <span className="num-mono text-[#1A1B1E] font-semibold">48 hours</span> with a scoped
+            proposal — no automated drip sequences, no SDR will call you, no &ldquo;book a demo&rdquo;
+            funnel.
           </p>
 
-          {/* Trust Badges */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-8 pt-4">
-            <div className="flex items-center gap-2 text-white/80 text-sm md:text-base">
-              <CheckCircle2 className="h-5 w-5 text-white flex-shrink-0" />
-              <span>No long-term contracts</span>
-            </div>
-            <div className="flex items-center gap-2 text-white/80 text-sm md:text-base">
-              <CheckCircle2 className="h-5 w-5 text-white flex-shrink-0" />
-              <span>Money-back guarantee</span>
-            </div>
-            <div className="flex items-center gap-2 text-white/80 text-sm md:text-base">
-              <CheckCircle2 className="h-5 w-5 text-white flex-shrink-0" />
-              <span>You own everything</span>
-            </div>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-12">
+          <div className="mt-10 flex justify-center">
             <Link
-              href="/start"
-              onClick={() => trackCTAClicked('Get Started', 'final_cta', '/start')}
+              href="/contact"
+              className="inline-flex items-center justify-center h-14 px-8 rounded-full bg-[#F59E0B] hover:bg-[#D97706] active:bg-[#B45309] text-[#1A1B1E] font-semibold text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2"
             >
-              <div className="relative inline-block group">
-                <div className="absolute -inset-2 bg-white rounded-lg opacity-0 group-hover:opacity-30 blur-lg transition duration-300 group-hover:blur-xl" />
-                <button className="relative px-10 py-4 bg-white hover:bg-white text-[#F59E0B] font-bold rounded-lg text-lg shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] transition-all duration-300 group-hover:scale-110 inline-flex items-center gap-3">
-                  Get Started
-                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </button>
-              </div>
+              Start a project →
             </Link>
-
-            {/* Email Alternative */}
-            <div className="text-white/70 text-sm md:text-base">
-              or{' '}
-              <a
-                href="mailto:contact@peregrineio.com"
-                className="inline-flex items-center gap-1 text-white hover:text-white/95 font-semibold underline decoration-white/50 hover:decoration-white transition-all duration-300 group"
-              >
-                <Mail className="h-4 w-4 transition-transform group-hover:scale-110" />
-                contact us
-              </a>
-            </div>
           </div>
 
-          {/* Bottom confidence statement */}
-          <p className="text-sm text-white/60 pt-8 border-t border-white/10">
-            Trusted by growing businesses across professional services, healthcare, construction, and more.
+          {/* Contact line */}
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-spec text-[#6B6C70]">
+            <span>
+              OR&nbsp;
+              <a
+                href="mailto:admin@peregrineio.com"
+                className="link-amber text-[#1A1B1E] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 rounded-sm min-h-0 min-w-0"
+              >
+                admin@peregrineio.com
+              </a>
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline text-[#D8D2C2]">·</span>
+            <span>
+              <a
+                href="tel:+18325260300"
+                className="link-amber num-mono text-[#1A1B1E] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 rounded-sm min-h-0 min-w-0"
+              >
+                832.526.0300
+              </a>
+            </span>
+          </div>
+
+          <p className="mt-8 text-spec-s text-[#6B6C70]">
+            CUSTOM-SCOPED · NO PACKAGES · A HUMAN READS EVERY SUBMISSION
           </p>
         </div>
+
+        {/* Bottom rule */}
+        <div className="border-b border-[#1A1B1E]" />
       </div>
-
-      {/* CSS Animations */}
-      <style jsx>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-in {
-          animation: fadeIn 0.8s ease-out forwards;
-          opacity: 0;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          * {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }

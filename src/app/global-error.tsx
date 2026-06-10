@@ -139,10 +139,10 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
             }}>
               Need help? Email us at{' '}
               <a
-                href="mailto:contact@peregrineio.com"
+                href="mailto:admin@peregrineio.com"
                 style={{ color: '#0066FF', textDecoration: 'none' }}
               >
-                contact@peregrineio.com
+                admin@peregrineio.com
               </a>
             </p>
           </div>

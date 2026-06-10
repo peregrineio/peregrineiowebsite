@@ -2,6 +2,7 @@
 
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { CookieConsent } from '@/components/compliance/cookie-consent';
 import { useScrollTracking } from '@/hooks/useScrollTracking';
 
 export default function MarketingLayout({
@@ -23,7 +24,7 @@ export default function MarketingLayout({
       <Header />
       <main
         id="main-content"
-        className="min-h-screen pt-16"
+        className="min-h-screen pt-[72px] bg-[#FAF6EE]"
         tabIndex={-1}
         role="main"
         aria-label="Main content"
@@ -31,6 +32,7 @@ export default function MarketingLayout({
         {children}
       </main>
       <Footer />
+      <CookieConsent />
     </>
   );
 }
